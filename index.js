@@ -11,7 +11,7 @@
  * getCohort({cohort: 3476, name: "Charlie"}); // 3476
  */
 export function getCohort(student) {
-  // TODO
+  return student.cohort;
 }
 
 /**
@@ -30,7 +30,7 @@ export function getCohort(student) {
  * sortStudents({cohort: 1, name: "Alice"}, {cohort: 2, name: "Alice"}); // {cohort: 1, name: "Alice"}
  */
 export function sortStudents(studentA, studentB) {
-  // TODO
+  return studentA.name <= studentB.name ? studentA : studentB;
 }
 
 /**
@@ -47,7 +47,7 @@ export function sortStudents(studentA, studentB) {
  * makeFlag("yellow", "triangle"); // { color: "yellow", icon: "triangle" }
  */
 export function makeFlag(color, icon) {
-  // TODO
+  return { color, icon };
 }
 
 /**
@@ -63,7 +63,9 @@ export function makeFlag(color, icon) {
  * increment({value: -5}); // {value: -4}
  */
 export function increment(count) {
-  // TODO
+  count.value++;
+
+  return count;
 }
 
 /**
@@ -90,7 +92,7 @@ export function increment(count) {
  *
  */
 export function getTaxicabDistance(from, to) {
-  // TODO
+  return Math.abs(to.x - from.x + to.y - from.y);
 }
 
 /**
@@ -106,7 +108,15 @@ export function getTaxicabDistance(from, to) {
  * getHerbivores([{name: "Rabbit", isHerbivore: true}]); // [{name: "Rabbit", isHerbivore: true}]
  */
 export function getHerbivores(animals) {
-  // TODO
+  const herbivores = [];
+
+  for (const animal of animals) {
+    if (animal.isHerbivore) {
+      herbivores.push(animal);
+    }
+  }
+
+  return herbivores;
 }
 
 /**
@@ -122,7 +132,15 @@ export function getHerbivores(animals) {
  * getCarnivoreNames([{name: "Wolf", isCarnivore: true}]); // ["Wolf"]
  */
 export function getCarnivoreNames(animals) {
-  // TODO
+  const carnivores = [];
+
+  for (const animal of animals) {
+    if (animal.isCarnivore) {
+      carnivores.push(animal.name);
+    }
+  }
+
+  return carnivores;
 }
 
 /**
@@ -143,7 +161,13 @@ export function getCarnivoreNames(animals) {
  * getTotalCost([{name: "Notebook", quantity: 0, price: 5}]); // 0
  */
 export function getTotalCost(cart) {
-  // TODO
+  let total = 0;
+
+  for (const item of cart) {
+    total += item.price * item.quantity;
+  }
+
+  return total;
 }
 
 /**
@@ -163,7 +187,13 @@ export function getTotalCost(cart) {
  * zip(["x"], ["x"]); // {x: "x"}
  */
 export function zip(keys, values) {
-  // TODO
+  const zipped = {};
+
+  for (let i = 0; i < keys.length; i++) {
+    zipped[keys[i]] = values[i];
+  }
+
+  return zipped;
 }
 
 /**
@@ -179,5 +209,15 @@ export function zip(keys, values) {
  * countCharacters("aAa"); // {a: 2, A: 1}
  */
 export function countCharacters(word) {
-  // TODO
+  const count = {};
+
+  for (const letter of word) {
+    if (!(letter in count)) {
+      count[letter] = 1;
+    } else {
+      count[letter]++;
+    }
+  }
+
+  return count;
 }
